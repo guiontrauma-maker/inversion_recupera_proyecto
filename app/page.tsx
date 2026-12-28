@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import "./page.css";
 
@@ -18,11 +19,17 @@ const caseTypes = [
 ];
 
 export default function Home() {
+  const [currentYear, setCurrentYear] = useState("2026");
+
   const [selectedCase, setSelectedCase] = useState("");
   const [name, setName] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("");
   const [when, setWhen] = useState("");
   const [details, setDetails] = useState("");
+
+  useEffect(() => {
+    setCurrentYear(String(new Date().getFullYear()));
+  }, []);
 
   const sendCase = () => {
     const message = [
@@ -340,7 +347,9 @@ export default function Home() {
       {/* RECUPERACIÓN */}
       <section className="recovery-section" id="recuperacion">
         <div className="recovery-heading">
-          <span className="section-kicker">ANÁLISIS Y RECUPERACIÓN DE CAPITAL</span>
+          <span className="section-kicker">
+            ANÁLISIS Y RECUPERACIÓN DE CAPITAL
+          </span>
           <h2>
             Cada pérdida tiene una historia.
             <em> Cada caso necesita una revisión distinta.</em>
@@ -819,7 +828,7 @@ export default function Home() {
         </div>
 
         <div className="footer-legal">
-          <span>© {new Date().getFullYear()} Proyecto provisional</span>
+          <span>© {currentYear} Proyecto provisional</span>
           <span>·</span>
           <a href="#aviso-privacidad">Aviso de privacidad</a>
           <span>·</span>
