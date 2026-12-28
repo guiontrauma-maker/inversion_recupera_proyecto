@@ -1,0 +1,296 @@
+
+/* ================================
+   NAVBAR PRINCIPAL
+================================ */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #e9edf1;
+  box-shadow: 0 3px 14px rgba(25, 48, 67, 0.05);
+}
+
+.navbar-container {
+  width: min(100% - 64px, 1280px);
+  min-height: 88px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+/* ================================
+   IDENTIDAD / LOGOTIPO
+================================ */
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.navbar-brand-symbol {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(145deg, #28577d, #3d7298);
+  color: #ffffff;
+
+  border-radius: 11px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.navbar-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navbar-brand-text strong {
+  color: #244b6a;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.navbar-brand-text small {
+  color: #788590;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+/* ================================
+   MENÚ DE NAVEGACIÓN
+================================ */
+
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 29px;
+}
+
+.navbar-menu > a:not(.navbar-whatsapp) {
+  position: relative;
+  padding: 9px 0;
+
+  color: #465563;
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: color 0.2s ease;
+}
+
+.navbar-menu > a:not(.navbar-whatsapp)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+
+  width: 0;
+  height: 2px;
+
+  background: #c5a15a;
+  transition: width 0.25s ease;
+}
+
+.navbar-menu > a:not(.navbar-whatsapp):hover {
+  color: #28577d;
+}
+
+.navbar-menu > a:not(.navbar-whatsapp):hover::after {
+  width: 100%;
+}
+
+/* ================================
+   BOTÓN WHATSAPP
+================================ */
+
+.navbar-whatsapp {
+  min-height: 45px;
+  padding: 0 19px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  background: #28577d;
+  color: #ffffff;
+
+  border: 1px solid #28577d;
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.navbar-whatsapp:hover {
+  background: #1d4565;
+  border-color: #1d4565;
+  transform: translateY(-1px);
+}
+
+.navbar-whatsapp svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+/* ================================
+   BOTÓN MENÚ MÓVIL
+================================ */
+
+.navbar-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+
+  background: transparent;
+  border: 1px solid #e1e7ec;
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
+.navbar-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin: 5px 0;
+
+  background: #28577d;
+  border-radius: 2px;
+
+  transition: 0.2s ease;
+}
+
+.navbar-toggle.active span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-toggle.active span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1050px) {
+  .navbar-container {
+    width: calc(100% - 40px);
+    gap: 20px;
+  }
+
+  .navbar-menu {
+    gap: 18px;
+  }
+
+  .navbar-menu > a:not(.navbar-whatsapp) {
+    font-size: 12px;
+  }
+
+  .navbar-brand-text strong {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 850px) {
+  .navbar-container {
+    min-height: 76px;
+  }
+
+  .navbar-toggle {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .navbar-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 100%;
+    padding: 18px 25px 24px;
+
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+
+    background: #ffffff;
+    border-top: 1px solid #edf0f2;
+    box-shadow: 0 10px 18px rgba(25, 48, 67, 0.08);
+  }
+
+  .navbar-menu.open {
+    display: flex;
+  }
+
+  .navbar-menu > a:not(.navbar-whatsapp) {
+    padding: 12px 4px;
+    font-size: 14px;
+  }
+
+  .navbar-menu > a:not(.navbar-whatsapp)::after {
+    display: none;
+  }
+
+  .navbar-whatsapp {
+    margin-top: 9px;
+    min-height: 47px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-container {
+    width: calc(100% - 30px);
+  }
+
+  .navbar-brand {
+    gap: 9px;
+  }
+
+  .navbar-brand-symbol {
+    width: 42px;
+    height: 42px;
+    font-size: 15px;
+  }
+
+  .navbar-brand-text strong {
+    font-size: 13px;
+  }
+
+  .navbar-brand-text small {
+    font-size: 9px;
+  }
+}
