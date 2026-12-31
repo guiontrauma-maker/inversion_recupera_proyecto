@@ -25,7 +25,7 @@ export default function Navbar() {
           <span className="navbar-brand-symbol">RC</span>
 
           <span className="navbar-brand-text">
-            <strong>Recuperación de Capital</strong>
+            <strong>Handa</strong>
             <small>Orientación e investigación financiera</small>
           </span>
         </Link>
