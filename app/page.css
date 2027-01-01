@@ -1,4 +1,3 @@
-
 /* =========================================================
    CONFIGURACIÓN GENERAL
 ========================================================= */
@@ -1853,6 +1852,151 @@ button {
 }
 
 /* =========================================================
+   RESEÑAS
+========================================================= */
+
+.reviews-section {
+  padding: 120px 6%;
+  background:
+    radial-gradient(circle at 92% 15%, #ffffff 0, transparent 28%),
+    #f1f6fa;
+  border-top: 1px solid var(--border);
+}
+
+.reviews-container {
+  width: min(1220px, 100%);
+  margin: 0 auto;
+}
+
+.reviews-heading {
+  max-width: 860px;
+  margin: 0 auto 62px;
+  text-align: center;
+}
+
+.reviews-heading .section-kicker {
+  justify-content: center;
+}
+
+.reviews-heading h2 {
+  margin: 22px 0;
+  color: var(--navy-dark);
+  font-size: clamp(40px, 4.3vw, 56px);
+  line-height: 1.12;
+  letter-spacing: -1.6px;
+}
+
+.reviews-heading h2 em {
+  display: block;
+  color: var(--blue);
+  font-style: normal;
+}
+
+.reviews-heading p {
+  max-width: 740px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 32px 30px;
+  border: 1px solid #dce6ee;
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 8px 25px rgba(55, 100, 135, 0.045);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-4px);
+  border-color: #b7d1e4;
+  box-shadow: var(--shadow-small);
+}
+
+.review-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.review-stars {
+  color: #d4a044;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+.review-tag {
+  padding: 6px 12px;
+  border: 1px solid #d4e4f0;
+  border-radius: 999px;
+  color: var(--navy);
+  background: var(--blue-pale);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.review-comment {
+  margin: 0;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid #e6eff5;
+}
+
+.review-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #c9ddeb;
+  border-radius: 50%;
+  color: var(--navy);
+  background: var(--blue-light);
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.review-author div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.review-author strong {
+  color: var(--navy-dark);
+  font-size: 17px;
+}
+
+.review-author small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =========================================================
    FOOTER
    SE CONSERVA EL DISEÑO ORIGINAL
 ========================================================= */
@@ -2067,7 +2211,8 @@ button {
 
   .recovery-composition,
   .investigation-layout,
-  .about-container {
+  .about-container,
+  .reviews-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2247,7 +2392,8 @@ button {
   .recovery-section,
   .investigation-section,
   .prevention-section,
-  .about-section {
+  .about-section,
+  .reviews-section {
     padding: 82px 20px;
   }
 
@@ -2258,7 +2404,8 @@ button {
   .evaluation-intro h2,
   .recovery-heading h2,
   .investigation-heading h2,
-  .prevention-heading h2 {
+  .prevention-heading h2,
+  .reviews-heading h2 {
     font-size: clamp(38px, 9vw, 45px);
     letter-spacing: -1.2px;
   }
@@ -2266,9 +2413,18 @@ button {
   .evaluation-intro p,
   .recovery-heading p,
   .investigation-heading p,
-  .prevention-heading p {
+  .prevention-heading p,
+  .reviews-heading p {
     font-size: 18px;
     line-height: 1.8;
+  }
+
+  .review-card {
+    padding: 24px 20px;
+  }
+
+  .review-comment {
+    font-size: 16px;
   }
 
   .evaluation-form {

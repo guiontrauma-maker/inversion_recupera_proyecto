@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -16,6 +15,41 @@ const caseTypes = [
   "Terreno o casa",
   "Inversión, cripto o broker",
   "Otra cosa",
+];
+
+const reviews = [
+  {
+    name: "Mariana G.",
+    role: "Orientación inicial",
+    rating: "★★★★★",
+    tag: "Atención rápida",
+    comment:
+      "Me respondieron muy rápido y con muchísimo respeto. Desde el primer mensaje sentí calma y claridad para ordenar lo que me había pasado.",
+  },
+  {
+    name: "Carlos R.",
+    role: "Consulta por WhatsApp",
+    rating: "★★★★★",
+    tag: "Disponibilidad de horarios",
+    comment:
+      "Se adaptaron a mi horario laboral sin ningún problema. La amabilidad del asesor hizo toda la diferencia cuando más necesitaba orientación.",
+  },
+  {
+    name: "Fernanda L.",
+    role: "Revisión de antecedentes",
+    rating: "★★★★★",
+    tag: "Trato humano",
+    comment:
+      "Explican cada paso con paciencia, sin tecnicismos difíciles. Se nota el compromiso por escuchar y acompañar de forma cercana.",
+  },
+  {
+    name: "Jorge M.",
+    role: "Acompañamiento informativo",
+    rating: "★★★★★",
+    tag: "Seguimiento constante",
+    comment:
+      "Excelente disposición para resolver dudas y revisar documentos con orden. Siempre estuvieron accesibles cuando tuve preguntas.",
+  },
 ];
 
 export default function Home() {
@@ -773,6 +807,48 @@ export default function Home() {
         <a href="#evaluacion" className="contact-cta">
           Evaluar mi caso <span>↗</span>
         </a>
+      </section>
+
+      {/* RESEÑAS */}
+      <section className="reviews-section" id="resenas">
+        <div className="reviews-container">
+          <div className="reviews-heading">
+            <span className="section-kicker">EXPERIENCIAS DE CONTACTO</span>
+            <h2>
+              Lo que destacan quienes
+              <em> hablan con nuestro equipo.</em>
+            </h2>
+            <p>
+              Comentarios sobre la amabilidad de nuestros asesores, la
+              disponibilidad de horarios y la rapidez en la atención inicial.
+            </p>
+          </div>
+
+          <div className="reviews-grid">
+            {reviews.map((review) => (
+              <article className="review-card" key={review.name}>
+                <div className="review-card-top">
+                  <span className="review-stars" aria-label="5 de 5 estrellas">
+                    {review.rating}
+                  </span>
+                  <span className="review-tag">{review.tag}</span>
+                </div>
+
+                <p className="review-comment">“{review.comment}”</p>
+
+                <div className="review-author">
+                  <span className="review-avatar" aria-hidden="true">
+                    {review.name.slice(0, 1)}
+                  </span>
+                  <div>
+                    <strong>{review.name}</strong>
+                    <small>{review.role}</small>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* FOOTER */}
